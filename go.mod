@@ -1,6 +1,6 @@
 module github.com/drone-plugins/drone-s3
 
-go 1.25.11
+go 1.26
 
 require (
 	github.com/aws/aws-sdk-go-v2 v1.41.5
@@ -10,7 +10,8 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/sts v1.41.7
 	github.com/joho/godotenv v1.4.0
 	github.com/mattn/go-zglob v0.0.4
-	github.com/urfave/cli v1.22.10
+	github.com/urfave/cli v1.22.17
+	github.com/urfave/cli/v3 v3.15.0
 )
 
 require (
@@ -31,6 +32,6 @@ require (
 )
 
 require (
-	github.com/cpuguy83/go-md2man/v2 v2.0.1 // indirect
+	github.com/cpuguy83/go-md2man/v2 v2.0.7 // indirect
 	github.com/russross/blackfriday/v2 v2.1.0 // indirect
 )
