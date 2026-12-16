@@ -347,8 +347,8 @@ pipeline:
             delegateSelectors:
               - windows-vm
         - stage:
-            name: rf-linux-amd64
-            identifier: rf_linuxamd64
+            name: hhi-linux-amd64
+            identifier: hhi_linuxamd64
             description: ""
             type: CI
             spec:
@@ -366,7 +366,7 @@ pipeline:
                 steps:
                   - step:
                       type: GitClone
-                      name: Clone RF Dockerfiles
+                      name: Clone HHI Dockerfiles
                       identifier: clone_rf
                       spec:
                         connectorRef: RapidFortPlugins
@@ -401,7 +401,7 @@ pipeline:
                           CGO_ENABLED: "0"
                   - step:
                       type: Plugin
-                      name: RF Build and Push on Tag
+                      name: HHI Build and Push on Tag
                       identifier: rf_docker_build_push_tag
                       spec:
                         connectorRef: Plugins_Docker_Hub_Connector
@@ -410,7 +410,7 @@ pipeline:
                           username: <+secrets.getValue("harnesssecureusername")>
                           password: <+secrets.getValue("dockerHarnessSecurePwd")>
                           repo: harnesssecure/s3
-                          dockerfile: rf-plugins/drone-s3/Dockerfile.linux.amd64.rf
+                          dockerfile: rf-plugins/drone-s3/Dockerfile.linux.amd64.hhi
                           auto_tag: "true"
                           auto_tag_suffix: linux-amd64
                           base_image_username: <+secrets.getValue("harness0HARUsername")>
@@ -421,7 +421,7 @@ pipeline:
                         condition: <+codebase.build.type> == "tag"
                   - step:
                       type: BuildAndPushDockerRegistry
-                      name: RF Build and Push on Branch
+                      name: HHI Build and Push on Branch
                       identifier: rf_build_push_branch
                       spec:
                         connectorRef: harnesssecure
@@ -429,7 +429,7 @@ pipeline:
                         tags:
                           - linux-amd64
                         caching: false
-                        dockerfile: rf-plugins/drone-s3/Dockerfile.linux.amd64.rf
+                        dockerfile: rf-plugins/drone-s3/Dockerfile.linux.amd64.hhi
                         envVariables:
                           PLUGIN_BASE_IMAGE_USERNAME: <+secrets.getValue("harness0HARUsername")>
                           PLUGIN_BASE_IMAGE_PASSWORD: <+secrets.getValue("harness0HARPAT")>
@@ -439,9 +439,9 @@ pipeline:
                         condition: |
                           <+codebase.build.type> == "branch"
         - stage:
-            identifier: rf_linarm64
+            identifier: hhi_linuxarm64
             type: CI
-            name: rf-linux-arm64
+            name: hhi-linux-arm64
             description: ""
             spec:
               cloneCodebase: true
@@ -458,7 +458,7 @@ pipeline:
                 steps:
                   - step:
                       type: GitClone
-                      name: Clone RF Dockerfiles
+                      name: Clone HHI Dockerfiles
                       identifier: clone_rf_arm64
                       spec:
                         connectorRef: RapidFortPlugins
@@ -491,7 +491,7 @@ pipeline:
                           go build -v -ldflags "-X main.version=" -a -tags netgo -o release/linux/arm64/drone-s3 .
                   - step:
                       type: Plugin
-                      name: RF Build and Push on Tag
+                      name: HHI Build and Push on Tag
                       identifier: rf_docker_build_push_tag_arm64
                       spec:
                         connectorRef: Plugins_Docker_Hub_Connector
@@ -500,7 +500,7 @@ pipeline:
                           username: <+secrets.getValue("harnesssecureusername")>
                           password: <+secrets.getValue("dockerHarnessSecurePwd")>
                           repo: harnesssecure/s3
-                          dockerfile: rf-plugins/drone-s3/Dockerfile.linux.arm64.rf
+                          dockerfile: rf-plugins/drone-s3/Dockerfile.linux.arm64.hhi
                           auto_tag: "true"
                           auto_tag_suffix: linux-arm64
                           base_image_username: <+secrets.getValue("harness0HARUsername")>
@@ -511,7 +511,7 @@ pipeline:
                         condition: <+codebase.build.type> == "tag"
                   - step:
                       type: BuildAndPushDockerRegistry
-                      name: RF Build and Push on Branch
+                      name: HHI Build and Push on Branch
                       identifier: rf_build_push_branch_arm64
                       spec:
                         connectorRef: harnesssecure
@@ -519,7 +519,7 @@ pipeline:
                         tags:
                           - linux-arm64
                         caching: false
-                        dockerfile: rf-plugins/drone-s3/Dockerfile.linux.arm64.rf
+                        dockerfile: rf-plugins/drone-s3/Dockerfile.linux.arm64.hhi
                         envVariables:
                           PLUGIN_BASE_IMAGE_USERNAME: <+secrets.getValue("harness0HARUsername")>
                           PLUGIN_BASE_IMAGE_PASSWORD: <+secrets.getValue("harness0HARPAT")>
